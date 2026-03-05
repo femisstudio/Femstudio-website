@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FemStudio | Bespoke Photography & Web Design</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: "#0f2d24",
+              gold: "#c9a227",
+              cream: "#F6F3EC",
+              charcoal: "#333333",
+              gray: "#1a3a30",
+              panel: "#13352b"
+            }
+          },
+          fontFamily: {
+            serif: ["Playfair Display", "serif"],
+            sans: ["Inter", "sans-serif"]
+          },
+          backgroundImage: {
+            grain:
+              "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+            "grid-pattern":
+              "linear-gradient(to right, rgba(201, 162, 39, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(201, 162, 39, 0.05) 1px, transparent 1px)"
+          },
+          animation: {
+            marquee: "marquee 25s linear infinite",
+            float: "float 6s ease-in-out infinite"
+          },
+          keyframes: {
+            marquee: {
+              "0%": { transform: "translateX(0%)" },
+              "100%": { transform: "translateX(-50%)" }
+            },
+            float: {
+              "0%, 100%": { transform: "translateY(0)" },
+              "50%": { transform: "translateY(-10px)" }
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f2d24; }
+    ::-webkit-scrollbar-thumb { background: #c9a227; border-radius: 3px; }
+
+    .cursor-dot,
+    .cursor-outline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #c9a227;
+    }
+    .cursor-outline {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(201, 162, 39, 0.5);
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
+    }
+    body:hover .cursor-outline {
+      width: 60px;
+      height: 60px;
+      background-color: rgba(201, 162, 39, 0.05);
+    }
+
+    .split-panel {
+      transition: flex 0.7s cubic-bezier(0.25, 1, 0.5, 1), filter 0.7s ease;
+    }
+    .split-container:hover .split-panel:hover {
+      flex: 1.45;
+    }
+    .split-container:hover .split-panel:not(:hover) {
+      flex: 0.7;
+      filter: brightness(0.7) grayscale(0.35);
+    }
+
+    .hover-underline-animation {
+      display: inline-block;
+      position: relative;
+    }
+    .hover-underline-animation::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 1px;
+      bottom: -2px;
+      left: 0;
+      background-color: #c9a227;
+      transform-origin: bottom right;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .hover-underline-animation:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    .section-label {
+      letter-spacing: 0.28em;
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .faq-item[open] summary i {
+      transform: rotate(45deg);
+    }
+
+    .portal-btn:hover i {
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+
+<body class="bg-brand-dark text-brand-cream font-sans antialiased overflow-x-hidden selection:bg-brand-gold selection:text-brand-dark">
+
+  <!-- Global Texture -->
+  <div class="fixed inset-0 pointer-events-none z-50 opacity-20 bg-grain mix-blend-overlay"></div>
+  <div class="fixed inset-0 pointer-events-none z-40 bg-[size:40px_40px] bg-grid-pattern opacity-10"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot hidden md:block"></div>
+  <div class="cursor-outline hidden md:block"></div>
+
+  <!-- Navigation -->
+  <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 backdrop-blur-md border-b border-white/5 bg-brand-dark/80">
+    <div class="max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="text-2xl font-serif font-bold tracking-wider text-brand-cream">
+        FEM<span class="text-brand-gold">.</span>STUDIO
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10">
+        <a href="#photography" class="text-sm uppercase tracking-widest hover:text-brand-gold transition-colors duration-300 hover-underline-animation">Photography</a>
+        <a href="#web-design" class="text-sm uppercase tracking-widest hover:text-brand-gold transition-colors duration-300 hover-underline-animation">Web Design</a>
+        <a href="#work" class="text-sm uppercase tracking-widest hover:text-brand-gold transition-colors duration-300 hover-underline-animation">Work</a>
+        <a href="#about" class="text-sm uppercase tracking-widest hover:text-brand-gold transition-colors duration-300 hover-underline-animation">About</a>
+        <a href="#contact" class="text-sm uppercase tracking-widest hover:text-brand-gold transition-colors duration-300 hover-underline-animation">Contact</a>
+      </nav>
+
+      <a href="#contact" class="hidden md:flex items-center gap-3 px-6 py-2 border border-brand-gold/30 text-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-all duration-500 rounded-full group">
+        <span class="text-xs font-bold uppercase tracking-widest">Start a Project</span>
+        <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform duration-300"></i>
+      </a>
+
+      <button class="md:hidden text-brand-cream text-xl" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Gateway -->
+  <section id="hero-gateway" class="relative h-screen w-full overflow-hidden flex flex-col pt-20">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-full text-center pointer-events-none mix-blend-difference px-4">
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-medium leading-tight text-brand-cream mb-4">
+        A creative studio for <br />
+        <span class="italic text-brand-gold font-light">modern professionals</span>
+      </h1>
+      <p class="text-sm md:text-base uppercase tracking-[0.2em] text-brand-cream/80 max-w-xl mx-auto mt-6">
+        Headshots that feel like you. Websites that convert.
+      </p>
+    </div>
+
+    <div class="flex-1 flex flex-col md:flex-row w-full h-full split-container relative">
+      <!-- Left: Photography -->
+      <div class="split-panel flex-1 relative group overflow-hidden border-r border-brand-gold/20 cursor-pointer">
+        <div class="absolute inset-0 bg-brand-dark">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2864&auto=format&fit=crop" alt="Photography" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-1000 grayscale group-hover:grayscale-0">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent"></div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-full p-10 md:p-16 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+          <div class="h-[1px] w-12 bg-brand-gold mb-6 group-hover:w-24 transition-all duration-500"></div>
+          <span class="text-brand-gold text-xs uppercase tracking-[0.3em] block mb-3">Photography</span>
+          <h2 class="text-3xl md:text-5xl font-serif text-brand-cream mb-4">Capture presence.</h2>
+
+          <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 space-y-6">
+            <ul class="space-y-2">
+              <li class="flex items-center text-brand-cream/80 text-sm tracking-wide"><span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3"></span> Editorial Headshots</li>
+              <li class="flex items-center text-brand-cream/80 text-sm tracking-wide"><span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3"></span> Personal Branding</li>
+              <li class="flex items-center text-brand-cream/80 text-sm tracking-wide"><span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3"></span> Creative Direction</li>
+            </ul>
+            <a href="#photography" class="portal-btn inline-flex items-center gap-3 text-brand-gold text-sm uppercase tracking-widest group/btn">
+              Start a Photo Session
+              <i class="fa-solid fa-arrow-right transition-transform duration-300"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Seam -->
+      <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-[1px] bg-brand-gold/40 z-40 shadow-[0_0_15px_rgba(201,162,39,0.5)]">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-24 bg-brand-gold rounded-full blur-md opacity-50"></div>
+      </div>
+
+      <!-- Right: Web Design -->
+      <div class="split-panel flex-1 relative group overflow-hidden cursor-pointer">
+        <div class="absolute inset-0 bg-brand-dark">
+          <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2727&auto=format&fit=crop" alt="Web Design" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-1000 grayscale group-hover:grayscale-0">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent"></div>
+        </div>
+
+        <div class="absolute bottom-0 right-0 w-full p-10 md:p-16 z-20 text-right transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 flex flex-col items-end">
+          <div class="h-[1px] w-12 bg-brand-gold mb-6 group-hover:w-24 transition-all duration-500"></div>
+          <span class="text-brand-gold text-xs uppercase tracking-[0.3em] block mb-3">Web Design</span>
+          <h2 class="text-3xl md:text-5xl font-serif text-brand-cream mb-4">Craft digital.</h2>
+
+          <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 space-y-6 flex flex-col items-end">
+            <ul class="space-y-2 text-right">
+              <li class="flex items-center justify-end text-brand-cream/80 text-sm tracking-wide">Strategic Design <span class="w-1.5 h-1.5 bg-brand-gold rounded-full ml-3"></span></li>
+              <li class="flex items-center justify-end text-brand-cream/80 text-sm tracking-wide">High-End Development <span class="w-1.5 h-1.5 bg-brand-gold rounded-full ml-3"></span></li>
+              <li class="flex items-center justify-end text-brand-cream/80 text-sm tracking-wide">Conversion Focus <span class="w-1.5 h-1.5 bg-brand-gold rounded-full ml-3"></span></li>
+            </ul>
+            <a href="#web-design" class="portal-btn inline-flex items-center gap-3 text-brand-gold text-sm uppercase tracking-widest group/btn">
+              Start a Website Project
+              <i class="fa-solid fa-arrow-right transition-transform duration-300"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="w-full bg-brand-gold/10 border-y border-brand-gold/20 py-4 overflow-hidden relative z-20 backdrop-blur-sm">
+    <div class="flex whitespace-nowrap animate-marquee min-w-[200%]">
+      <div class="flex items-center gap-16 text-brand-cream/70 text-xs uppercase tracking-[0.2em] px-8">
+        <span class="flex items-center"><i class="fa-solid fa-camera text-brand-gold mr-3"></i> 500+ Editorial Headshots</span>
+        <span class="flex items-center"><i class="fa-solid fa-laptop-code text-brand-gold mr-3"></i> 150+ Custom Websites</span>
+        <span class="flex items-center"><i class="fa-solid fa-star text-brand-gold mr-3"></i> 98% Client Satisfaction</span>
+        <span class="flex items-center"><i class="fa-solid fa-globe text-brand-gold mr-3"></i> Global Client Base</span>
+      </div>
+      <div class="flex items-center gap-16 text-brand-cream/70 text-xs uppercase tracking-[0.2em] px-8">
+        <span class="flex items-center"><i class="fa-solid fa-camera text-brand-gold mr-3"></i> 500+ Editorial Headshots</span>
+        <span class="flex items-center"><i class="fa-solid fa-laptop-code text-brand-gold mr-3"></i> 150+ Custom Websites</span>
+        <span class="flex items-center"><i class="fa-solid fa-star text-brand-gold mr-3"></i> 98% Client Satisfaction</span>
+        <span class="flex items-center"><i class="fa-solid fa-globe text-brand-gold mr-3"></i> Global Client Base</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- The FemStudio Standard -->
+  <section id="about" class="py-24 md:py-32 bg-brand-dark relative">
+    <div class="max-w-[1440px] mx-auto px-6">
+      <div class="mb-20 text-center">
+        <span class="text-brand-gold text-xs uppercase tracking-[0.3em] block mb-4">Our Philosophy</span>
+        <h2 class="text-3xl md:text-5xl font-serif text-brand-cream">The FemStudio Standard</h2>
+      </div>
+
+      <div class="relative mt-20">
+        <div class="absolute top-1/2 left-0 w-full h-[1px] bg-brand-gold/20 hidden md:block -translate-y-1/2"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
+          <div class="relative group">
+            <div class="w-4 h-4 bg-brand-dark border border-brand-gold rounded-full mx-auto md:mb-8 relative z-20 group-hover:bg-brand-gold transition-colors duration-300 hidden md:block"></div>
+            <div class="bg-brand-gray/30 backdrop-blur-sm border border-white/5 p-8 md:p-10 hover:border-brand-gold/30 transition-all duration-500 group-hover:-translate-y-2">
+              <div class="text-brand-gold/20 text-6xl font-serif absolute top-4 right-4">01</div>
+              <h3 class="text-xl font-serif text-brand-cream mb-4">Direction</h3>
+              <p class="text-brand-cream/60 text-sm leading-relaxed">
+                We don't just capture or design; we direct the narrative. Every project begins with deep strategic alignment so the output reflects your ambition.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative group mt-8 md:mt-0">
+            <div class="w-4 h-4 bg-brand-dark border border-brand-gold rounded-full mx-auto md:mb-8 relative z-20 group-hover:bg-brand-gold transition-colors duration-300 hidden md:block"></div>
+            <div class="bg-brand-gray/30 backdrop-blur-sm border border-white/5 p-8 md:p-10 hover:border-brand-gold/30 transition-all duration-500 group-hover:-translate-y-2">
+              <div class="text-brand-gold/20 text-6xl font-serif absolute top-4 right-4">02</div>
+              <h3 class="text-xl font-serif text-brand-cream mb-4">Craft</h3>
+              <p class="text-brand-cream/60 text-sm leading-relaxed">
+                Meticulous attention to detail. From the lighting in a portrait to the interaction on a landing page, we obsess over the nuances.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative group mt-8 md:mt-0">
+            <div class="w-4 h-4 bg-brand-dark border border-brand-gold rounded-full mx-auto md:mb-8 relative z-20 group-hover:bg-brand-gold transition-colors duration-300 hidden md:block"></div>
+            <div class="bg-brand-gray/30 backdrop-blur-sm border border-white/5 p-8 md:p-10 hover:border-brand-gold/30 transition-all duration-500 group-hover:-translate-y-2">
+              <div class="text-brand-gold/20 text-6xl font-serif absolute top-4 right-4">03</div>
+              <h3 class="text-xl font-serif text-brand-cream mb-4">Delivery</h3>
+              <p class="text-brand-cream/60 text-sm leading-relaxed">
+                A smooth handover and elevated client experience. You leave with confidence, clarity, and assets ready to perform.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Work -->
+  <section id="work" class="py-24 bg-brand-cream text-brand-dark relative overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+        <div>
+          <h2 class="text-4xl md:text-6xl font-serif text-brand-dark mb-4">Selected Work</h2>
+          <p class="text-brand-charcoal/70 max-w-md">
+            Curated projects that define our standard of excellence in visual storytelling and digital experience.
+          </p>
+        </div>
+
+        <div class="flex items-center bg-brand-dark/5 p-1 rounded-full">
+          <button class="px-6 py-2 rounded-full bg-brand-dark text-brand-cream text-sm font-medium shadow-lg">All</button>
+          <button class="px-6 py-2 rounded-full text-brand-dark/60 text-sm font-medium hover:text-brand-dark transition-all">Photography</button>
+          <button class="px-6 py-2 rounded-full text-brand-dark/60 text-sm font-medium hover:text-brand-dark transition-all">Websites</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-6 md:gap-8 auto-rows-[280px] md:auto-rows-[380px]">
+        <div class="col-span-12 md:col-span-7 md:row-span-2 relative group overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1485230405346-71acb9518d9c?q=80&w=2994&auto=format&fit=crop" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/40 transition-colors duration-300"></div>
+          <div class="absolute bottom-0 left-0 p-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+            <span class="text-brand-gold text-xs uppercase tracking-widest mb-2 block">Brand Identity</span>
+            <h3 class="text-3xl font-serif text-white">Lumina Architects</h3>
+          </div>
+        </div>
+
+        <div class="col-span-12 md:col-span-5 relative group overflow-hidden cursor-pointer md:mt-12">
+          <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=2940&auto=format&fit=crop" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/40 transition-colors duration-300"></div>
+          <div class="absolute bottom-0 left-0 p-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+            <span class="text-brand-gold text-xs uppercase tracking-widest mb-2 block">Editorial</span>
+            <h3 class="text-2xl font-serif text-white">Vogue Series</h3>
+          </div>
+        </div>
+
+        <div class="col-span-12 md:col-span-5 relative group overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2940&auto=format&fit=crop" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/40 transition-colors duration-300"></div>
+          <div class="absolute bottom-0 left-0 p-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+            <span class="text-brand-gold text-xs uppercase tracking-widest mb-2 block">Web Design</span>
+            <h3 class="text-2xl font-serif text-white">Finanze Platform</h3>
+          </div>
+        </div>
+
+        <div class="col-span-12 md:col-span-8 relative group overflow-hidden cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=2864&auto=format&fit=crop" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/40 transition-colors duration-300"></div>
+          <div class="absolute bottom-0 left-0 p-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+            <span class="text-brand-gold text-xs uppercase tracking-widest mb-2 block">Portrait</span>
+            <h3 class="text-2xl font-serif text-white">Executive Series</h3>
+          </div>
+        </div>
+
+        <div class="col-span-12 md:col-span-4 relative group overflow-hidden cursor-pointer md:-mt-12">
+          <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=2855&auto=format&fit=crop" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/40 transition-colors duration-300"></div>
+          <div class="absolute bottom-0 left-0 p-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+            <span class="text-brand-gold text-xs uppercase tracking-widest mb-2 block">Web Design</span>
+            <h3 class="text-2xl font-serif text-white">Portfolio 2024</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+
+ <!-- Digital Alchemy -->
+<section id="web-design" class="py-24 md:py-32 bg-brand-dark relative overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 relative">
+        
+        <!-- Left Intro Column -->
+        <div class="lg:col-span-4">
+          <div class="sticky top-32">
+            <h2 class="text-5xl md:text-7xl font-sans font-light leading-[0.9] tracking-tight mb-8">
+              <span class="block text-brand-cream">DIGITAL</span>
+              <span class="block text-brand-gold">ALCHEMY</span>
+            </h2>
+  
+            <p class="text-brand-cream/70 leading-relaxed max-w-md mb-10 text-lg">
+              We don't just build websites; we construct digital universes.
+              Using cutting-edge technology and sacred geometry, we create
+              interfaces that captivate and convert.
+            </p>
+  
+            <!-- Technologies Box -->
+            <div class="border border-brand-gold/15 bg-brand-gray/10 px-6 py-6 max-w-md">
+              <p class="text-brand-gold text-sm uppercase tracking-[0.25em] mb-5">Technologies</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 text-[11px] uppercase tracking-wider border border-white/10 bg-white/5 text-brand-cream/80">WebGL</span>
+                <span class="px-3 py-1 text-[11px] uppercase tracking-wider border border-white/10 bg-white/5 text-brand-cream/80">Three.js</span>
+                <span class="px-3 py-1 text-[11px] uppercase tracking-wider border border-white/10 bg-white/5 text-brand-cream/80">React</span>
+                <span class="px-3 py-1 text-[11px] uppercase tracking-wider border border-white/10 bg-white/5 text-brand-cream/80">Tailwind</span>
+                <span class="px-3 py-1 text-[11px] uppercase tracking-wider border border-white/10 bg-white/5 text-brand-cream/80">GSAP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Right Timeline Column -->
+        <div class="lg:col-span-8 relative">
+          <!-- Vertical Line -->
+          <div class="hidden lg:block absolute left-0 top-0 bottom-0 w-px bg-brand-gold/20"></div>
+  
+          <div class="space-y-14 lg:pl-10">
+            
+            <!-- Step 01 -->
+            <div class="relative">
+              <div class="hidden lg:block absolute -left-[46px] top-2 w-3 h-3 rounded-full border border-brand-gold bg-brand-dark"></div>
+  
+              <div class="flex flex-col md:flex-row md:items-baseline gap-3 md:gap-5 mb-4">
+                <div class="text-brand-gold/25 text-3xl md:text-4xl font-sans font-semibold">01</div>
+                <h3 class="text-2xl md:text-3xl font-serif italic text-brand-cream">Discovery &amp; Strategy</h3>
+              </div>
+  
+              <p class="text-brand-cream/65 leading-relaxed max-w-4xl mb-6">
+                Deep dive into your brand essence. We map the constellations of your
+                goals and audience to chart the perfect trajectory.
+              </p>
+  
+              <div class="w-full h-[180px] md:h-[230px] overflow-hidden rounded-sm bg-white/5">
+                <img
+                  src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=2070&auto=format&fit=crop"
+                  alt="Discovery and strategy"
+                  class="w-full h-full object-cover grayscale opacity-55"
+                />
+              </div>
+            </div>
+  
+            <!-- Step 02 -->
+            <div class="relative">
+              <div class="hidden lg:block absolute -left-[46px] top-2 w-3 h-3 rounded-full border border-brand-gold bg-brand-dark"></div>
+  
+              <div class="flex flex-col md:flex-row md:items-baseline gap-3 md:gap-5 mb-4">
+                <div class="text-brand-gold/25 text-3xl md:text-4xl font-sans font-semibold">02</div>
+                <h3 class="text-2xl md:text-3xl font-serif italic text-brand-cream">Design &amp; Prototyping</h3>
+              </div>
+  
+              <p class="text-brand-cream/65 leading-relaxed max-w-4xl mb-6">
+                Visualizing the unseen. We craft high-fidelity prototypes that breathe
+                life into the concept before a single line of code is written.
+              </p>
+  
+              <div class="w-full h-[180px] md:h-[230px] overflow-hidden rounded-sm bg-white/5">
+                <img
+                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop"
+                  alt="Design and prototyping"
+                  class="w-full h-full object-cover grayscale opacity-55"
+                />
+              </div>
+            </div>
+  
+            <!-- Step 03 -->
+            <div class="relative">
+              <div class="hidden lg:block absolute -left-[46px] top-2 w-3 h-3 rounded-full border border-brand-gold bg-brand-dark"></div>
+  
+              <div class="flex flex-col md:flex-row md:items-baseline gap-3 md:gap-5 mb-4">
+                <div class="text-brand-gold/25 text-3xl md:text-4xl font-sans font-semibold">03</div>
+                <h3 class="text-2xl md:text-3xl font-serif italic text-brand-cream">Development &amp; Launch</h3>
+              </div>
+  
+              <p class="text-brand-cream/65 leading-relaxed max-w-4xl mb-6">
+                Building the final form. We translate the vision into a polished,
+                responsive experience optimized for performance, clarity, and conversion.
+              </p>
+  
+              <div class="w-full h-[180px] md:h-[230px] overflow-hidden rounded-sm bg-white/5">
+                <img
+                  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=2070&auto=format&fit=crop"
+                  alt="Development and launch"
+                  class="w-full h-full object-cover grayscale opacity-55"
+                />
+              </div>
+            </div>
+  
+          </div>
+        </div>
+      </div>
+  
+      <!-- Ready to Launch CTA -->
+      <div class="mt-20 border border-brand-gold/20 rounded-3xl p-8 md:p-12 bg-brand-gold/5 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div>
+          <span class="text-brand-gold text-xs uppercase tracking-[0.28em] block mb-4">Ready to Launch?</span>
+          <h3 class="text-2xl md:text-4xl font-serif text-brand-cream mb-3">Start your journey into the digital frontier.</h3>
+          <p class="text-brand-cream/60 max-w-xl">
+            Request a custom quote for your project and we’ll shape a bespoke digital experience around your goals.
+          </p>
+        </div>
+        <a href="#contact" class="shrink-0 px-8 py-4 bg-brand-gold text-brand-dark text-xs uppercase tracking-[0.25em] font-bold rounded-full hover:bg-brand-cream transition-colors duration-300">
+          Get Quote
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Satisfaction Metrics -->
+  <section class="py-24 bg-brand-dark border-t border-white/5 relative">
+    <div class="max-w-[1440px] mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-6">
+          <span class="text-brand-gold text-xs uppercase section-label block mb-4">Client Satisfaction Metrics</span>
+          <blockquote class="text-3xl md:text-5xl font-serif leading-tight mb-8">
+            “FemStudio transformed our online presence entirely.”
+          </blockquote>
+          <p class="text-brand-cream/65 leading-relaxed mb-8 max-w-xl">
+            The editorial photography combined with the bespoke web design created a brand universe we didn’t know was possible.
+          </p>
+
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-full overflow-hidden border border-brand-gold/30">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200&auto=format&fit=crop" alt="Client" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="text-brand-cream font-medium">Sarah Jenkins</div>
+              <div class="text-brand-gold/70 text-xs uppercase tracking-[0.25em] mt-1">CEO, Lumina Fashion</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="glass-card border border-white/5 rounded-2xl p-8 text-center">
+            <div class="text-4xl md:text-5xl font-serif text-brand-gold mb-3">98%</div>
+            <p class="text-xs uppercase tracking-[0.25em] text-brand-cream/60">Satisfaction</p>
+          </div>
+          <div class="glass-card border border-white/5 rounded-2xl p-8 text-center sm:translate-y-8">
+            <div class="text-4xl md:text-5xl font-serif text-brand-gold mb-3">150+</div>
+            <p class="text-xs uppercase tracking-[0.25em] text-brand-cream/60">Web Launches</p>
+          </div>
+          <div class="glass-card border border-white/5 rounded-2xl p-8 text-center">
+            <div class="text-4xl md:text-5xl font-serif text-brand-gold mb-3">500+</div>
+            <p class="text-xs uppercase tracking-[0.25em] text-brand-cream/60">Headshots</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-24 bg-brand-dark border-t border-white/5">
+    <div class="max-w-[1100px] mx-auto px-6">
+      <div class="mb-14">
+        <span class="text-brand-gold text-xs uppercase section-label block mb-4">Frequently</span>
+        <h2 class="text-4xl md:text-6xl font-serif">asked</h2>
+      </div>
+
+      <div class="space-y-5">
+        <details class="faq-item group border border-white/5 rounded-2xl p-6 md:p-8 open:bg-white/[0.02]" open>
+          <summary class="list-none cursor-pointer flex items-start justify-between gap-6">
+            <div>
+              <h3 class="text-lg md:text-xl font-medium text-brand-cream">How long does a typical web project take?</h3>
+            </div>
+            <i class="fa-solid fa-plus text-brand-gold mt-1 transition-transform duration-300"></i>
+          </summary>
+          <p class="mt-5 text-brand-cream/65 leading-relaxed max-w-3xl">
+            Timelines depend on complexity. A focused landing page may take 2–3 weeks, while a larger custom site can take 6–8 weeks from discovery to launch.
+          </p>
+        </details>
+
+        <details class="faq-item group border border-white/5 rounded-2xl p-6 md:p-8">
+          <summary class="list-none cursor-pointer flex items-start justify-between gap-6">
+            <h3 class="text-lg md:text-xl font-medium text-brand-cream">Do you offer photography separately?</h3>
+            <i class="fa-solid fa-plus text-brand-gold mt-1 transition-transform duration-300"></i>
+          </summary>
+          <p class="mt-5 text-brand-cream/65 leading-relaxed max-w-3xl">
+            Yes. While the combined brand experience is powerful, photography can absolutely be booked as a standalone service.
+          </p>
+        </details>
+
+        <details class="faq-item group border border-white/5 rounded-2xl p-6 md:p-8">
+          <summary class="list-none cursor-pointer flex items-start justify-between gap-6">
+            <h3 class="text-lg md:text-xl font-medium text-brand-cream">What is your booking process?</h3>
+            <i class="fa-solid fa-plus text-brand-gold mt-1 transition-transform duration-300"></i>
+          </summary>
+          <p class="mt-5 text-brand-cream/65 leading-relaxed max-w-3xl">
+            Reach out through the contact form below. We’ll review your goals, align on scope, and then send a tailored next-step plan or proposal.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Original Contact / Footer -->
+  <footer id="contact" class="bg-brand-dark text-brand-cream border-t border-brand-gold/20 pt-24 pb-10">
+    <div class="max-w-[1440px] mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 mb-20">
+        <div class="lg:col-span-5">
+          <span class="text-brand-gold text-xs uppercase section-label block mb-4">Let’s Create</span>
+          <h2 class="text-4xl md:text-6xl font-serif leading-tight mb-6">MAGIC</h2>
+          <p class="text-brand-cream/60 max-w-xl leading-relaxed mb-10">
+            Whether you need a new digital home or a visual identity refresh, our portal is open. Step through.
+          </p>
+
+          <div class="space-y-3">
+            <a href="mailto:hello@femstudio.com" class="block text-lg md:text-xl text-brand-cream hover:text-brand-gold transition-colors">hello@femstudio.com</a>
+            <a href="tel:+15550000000" class="block text-lg md:text-xl text-brand-cream hover:text-brand-gold transition-colors">+1 (555) 000-0000</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="md:col-span-1">
+              <label class="block text-xs uppercase tracking-[0.25em] text-brand-cream/40 mb-3">Name</label>
+              <input type="text" class="w-full bg-transparent border-b border-white/10 pb-3 focus:outline-none focus:border-brand-gold transition-colors placeholder:text-brand-cream/20" placeholder="Your name">
+            </div>
+
+            <div class="md:col-span-1">
+              <label class="block text-xs uppercase tracking-[0.25em] text-brand-cream/40 mb-3">Email</label>
+              <input type="email" class="w-full bg-transparent border-b border-white/10 pb-3 focus:outline-none focus:border-brand-gold transition-colors placeholder:text-brand-cream/20" placeholder="Your email">
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs uppercase tracking-[0.25em] text-brand-cream/40 mb-3">Universe Interest</label>
+              <select class="w-full bg-transparent border-b border-white/10 pb-3 focus:outline-none focus:border-brand-gold text-brand-cream">
+                <option class="text-brand-dark">Photography</option>
+                <option class="text-brand-dark">Web Design</option>
+                <option class="text-brand-dark">Both Universes</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs uppercase tracking-[0.25em] text-brand-cream/40 mb-3">Message</label>
+              <textarea rows="4" class="w-full bg-transparent border-b border-white/10 pb-3 focus:outline-none focus:border-brand-gold transition-colors placeholder:text-brand-cream/20 resize-none" placeholder="Tell us about your vision..."></textarea>
+            </div>
+
+            <div class="md:col-span-2 pt-4 flex justify-start">
+              <button type="button" class="px-8 py-4 bg-brand-gold text-brand-dark text-xs uppercase tracking-[0.25em] font-bold rounded-full hover:bg-brand-cream transition-colors duration-300">
+                Send Transmission
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/5 text-xs text-brand-cream/30 uppercase tracking-wider">
+        <p>&copy; 2024 FemStudio. All rights reserved across the multiverse.</p>
+        <div class="flex gap-6 mt-4 md:mt-0">
+          <a href="#" class="hover:text-brand-cream transition-colors">Privacy</a>
+          <a href="#" class="hover:text-brand-cream transition-colors">Terms</a>
+          <a href="#" class="hover:text-brand-cream transition-colors">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursorDot = document.querySelector(".cursor-dot");
+    const cursorOutline = document.querySelector(".cursor-outline");
+
+    window.addEventListener("mousemove", (e) => {
+      if (!cursorDot || !cursorOutline) return;
+      const posX = e.clientX;
+      const posY = e.clientY;
+
+      cursorDot.style.left = `${posX}px`;
+      cursorDot.style.top = `${posY}px`;
+
+      cursorOutline.animate(
+        {
+          left: `${posX}px`,
+          top: `${posY}px`
+        },
+        { duration: 300, fill: "forwards" }
+      );
+    });
+
+    // Header scroll state
+    const header = document.getElementById("header");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        header.classList.add("bg-brand-dark/90", "backdrop-blur-lg", "shadow-lg");
+      } else {
+        header.classList.remove("bg-brand-dark/90", "backdrop-blur-lg", "shadow-lg");
+      }
+    });
+  </script>
+</body>
+</html>
